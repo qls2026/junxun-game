@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.qls.campusduty'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/release.jks')
+            storePassword 'campusduty2026'
+            keyAlias 'campus'
+            keyPassword 'campusduty2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'androidx.webkit:webkit:1.8.0'
+}
